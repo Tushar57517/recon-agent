@@ -1,0 +1,1 @@
+"""ReconAgent: Parallel Map-Reduce Competitive Intelligence Engine."""
