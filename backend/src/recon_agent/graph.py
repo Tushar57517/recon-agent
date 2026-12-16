@@ -1,4 +1,5 @@
 from typing import List
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 
@@ -16,7 +17,7 @@ def route_to_workers(state: OverallState) -> List[Send]:
     return [Send("research_worker", {"angle": angle}) for angle in state["angles"]]
 
 
-def build_graph():
+def build_graph(checkpointer: BaseCheckpointSaver | None = None):
     builder = StateGraph(OverallState)
 
     builder.add_node("planner", planner_node)
@@ -30,4 +31,4 @@ def build_graph():
     builder.add_edge("fact_checker", "report_writer")
     builder.add_edge("report_writer", END)
 
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
